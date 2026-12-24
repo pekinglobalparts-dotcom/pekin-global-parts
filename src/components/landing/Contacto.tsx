@@ -3,7 +3,7 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 
 export function Contacto() {
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
+  const whatsapp = "51907749469";
 
   return (
     <section id="contacto" className="py-14 bg-white">

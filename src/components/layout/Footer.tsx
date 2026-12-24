@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
 export function Footer() {
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
+  const whatsapp = "51907749469";
 
   return (
     <footer className="bg-slate-900 text-slate-300">
