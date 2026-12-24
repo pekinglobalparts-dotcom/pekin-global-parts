@@ -46,7 +46,7 @@ const metodos = [
       <div className="space-y-3 text-sm text-slate-600">
         <p>Solicita tu link de pago seguro directo por WhatsApp. Rápido y sin complicaciones.</p>
         <a
-          href="https://wa.me/51953096242"
+          href="https://wa.me/51907749469"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"

@@ -75,14 +75,14 @@ export default function RootLayout({
               description:
                 "Importadora de autopartes y repuestos de motor en Perú. Pistones, anillos, metales, válvulas y más para múltiples marcas. Envíos a todo el país.",
               url: "https://www.pekinglobalparts.com",
-              telephone: "+51953096242",
+              telephone: "+51907749469",
               areaServed: "PE",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Lima",
                 addressCountry: "PE",
               },
-              sameAs: ["https://wa.me/51953096242"],
+              sameAs: ["https://wa.me/51907749469"],
             }),
           }}
         />

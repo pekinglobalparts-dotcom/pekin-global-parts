@@ -22,7 +22,7 @@ interface VitrinaProducto {
 }
 const soles = (n: number) => `S/ ${Number(n).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51953096242";
+const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface RepuestoItem {

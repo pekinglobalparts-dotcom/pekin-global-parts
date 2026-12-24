@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getModelo, allModeloParams } from "@/lib/repuestos";
 import { RepuestosShell } from "../../shell";
 
-const WHATSAPP = "51953096242";
+const WHATSAPP = "51907749469";
 
 export function generateStaticParams() {
   return allModeloParams();

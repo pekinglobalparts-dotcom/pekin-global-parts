@@ -62,7 +62,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
     <div style="display:flex;align-items:center;gap:16px;">
       <svg width="46" height="46" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>
       <div><div class="bar" style="font-size:20px;font-weight:600;color:#ffe4e4;">Pídelo ya por WhatsApp</div>
-      <div class="osw" style="font-size:38px;font-weight:700;color:#fff;line-height:1.1;">+51 953 096 242</div></div>
+      <div class="osw" style="font-size:38px;font-weight:700;color:#fff;line-height:1.1;">+51 907 749 469</div></div>
     </div>
     <div class="bar" style="text-align:right;font-size:15px;color:#ffe4e4;">Pekin Global Parts S.A.C.<br>Tu aliado en movimiento</div>
   </div>

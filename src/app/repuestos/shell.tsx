@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const WHATSAPP = "51953096242";
+const WHATSAPP = "51907749469";
 
 export interface Crumb { label: string; href?: string }
 

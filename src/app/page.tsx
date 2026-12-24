@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Logo, LogoWhite } from "@/components/Logo";
 import { X } from "lucide-react";
 
-const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51953096242";
+const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
 
 function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -789,7 +789,7 @@ function Footer({ onOpenReclamacion }: { onOpenReclamacion: () => void }) {
               <h4 className="text-white font-semibold text-sm mb-3">Contacto</h4>
               <div className="space-y-2 text-sm text-slate-400">
                 <a href={waLink("Hola, quiero más información")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <span className="text-green-400">{WA_ICON}</span> +51 953 096 242
+                  <span className="text-green-400">{WA_ICON}</span> +51 907 749 469
                 </a>
                 <p className="flex items-start gap-2"><span>📍</span> El Agustino, Lima, Perú</p>
               </div>
