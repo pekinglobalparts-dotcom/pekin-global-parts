@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { X, Send, Mic, Headset, RefreshCw, Volume2, VolumeX } from "lucide-react";
 
-const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
+const WA_NUMBER = "51907749469";
 
 type Msg = { role: "user" | "model"; text: string };
 

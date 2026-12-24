@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Logo, LogoWhite } from "@/components/Logo";
 import { X } from "lucide-react";
 
-const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
+const WA_NUMBER = "51907749469";
 
 function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
