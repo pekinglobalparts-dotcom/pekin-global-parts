@@ -13,7 +13,7 @@
 - **Logo real: `public/img/logo-pekin.jpg`** (fondo rojo). Sobre fondos oscuros va dentro de un **recuadro blanco redondeado**. Versión blanca: `public/logo-pekin-white.svg`. NO reconstruir el logo a mano.
 - Colores: azul marino `#0a1628`, panel `#0f1f3d`, rojo acento `#dc2626`, texto `#ffffff` y gris `#9fb4d0`.
 - Tipografías: **Oswald** (títulos/precios), **Barlow** (texto).
-- Contacto: WhatsApp **+51 953 096 242** · pekinglobalparts@gmail.com
+- Contacto: WhatsApp **+51 907 749 469** · pekinglobalparts@gmail.com
 
 ## Formato de promo (WhatsApp)
 - Lienzo **1080 px de ancho**, las piezas relacionadas **juntas en una sola imagen**.

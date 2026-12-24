@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
 export function Footer() {
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51953096242";
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
 
   return (
     <footer className="bg-slate-900 text-slate-300">
@@ -69,7 +69,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-red-400 shrink-0" />
-                <span>+51 953 096 242</span>
+                <span>+51 907 749 469</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 text-red-400 mt-0.5 shrink-0" />

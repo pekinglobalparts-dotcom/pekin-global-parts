@@ -103,7 +103,7 @@ let body = `
   </div>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:14px;color:#9fb4d0;">
     <div>${db.notaPrecio ? "<b style='color:#fff;'>" + db.notaPrecio + "</b> · " : ""}Sujeto a stock</div>
-    <div style="text-align:right;font-family:'Oswald',sans-serif;font-size:19px;color:#fff;font-weight:600;">WhatsApp +51 953 096 242<br><span style="font-size:13px;color:#9fb4d0;font-weight:400;">Pekin Global Parts S.A.C. · Tu aliado en movimiento</span></div>
+    <div style="text-align:right;font-family:'Oswald',sans-serif;font-size:19px;color:#fff;font-weight:600;">WhatsApp +51 907 749 469<br><span style="font-size:13px;color:#9fb4d0;font-weight:400;">Pekin Global Parts S.A.C. · Tu aliado en movimiento</span></div>
   </div>
 </div>`;
 

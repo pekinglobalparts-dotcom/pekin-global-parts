@@ -3,7 +3,7 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 
 export function Contacto() {
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51953096242";
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
 
   return (
     <section id="contacto" className="py-14 bg-white">
@@ -21,7 +21,7 @@ export function Contacto() {
           <div className="space-y-6">
             {[
               { icon: MapPin, title: "Dirección", lines: ["Jr. Cerro Azul 2147, El Agustino, Lima"] },
-              { icon: Phone, title: "Teléfono / WhatsApp", lines: ["+51 953 096 242"] },
+              { icon: Phone, title: "Teléfono / WhatsApp", lines: ["+51 907 749 469"] },
               { icon: Mail, title: "Correos", lines: ["ventas@pekinglobalparts.com", "atencionalcliente@pekinglobalparts.com", "cobranzas@pekinglobalparts.com", "administracion@pekinglobalparts.com"] },
               { icon: Clock, title: "Horario de atención", lines: ["Lunes a Viernes: 8:00 am - 6:00 pm", "Sábado: 9:00 am - 1:00 pm"] },
             ].map((item) => (

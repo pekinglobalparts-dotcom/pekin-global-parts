@@ -3,7 +3,7 @@ import { Resend } from "resend";
 const FROM = process.env.EMAIL_FROM || "Pekin Global Parts <noreply@pekinglobalparts.com>";
 const FROM_COBRANZAS = process.env.EMAIL_FROM_COBRANZAS || "Cobranzas Pekin Global Parts <cobranzas@pekinglobalparts.com>";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51953096242";
+const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "51907749469";
 
 export function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
