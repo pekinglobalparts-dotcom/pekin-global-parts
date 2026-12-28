@@ -66,6 +66,10 @@ export default function AdminSociosPage() {
   const [correosInput, setCorreosInput] = useState("");
   const [savingCorreos, setSavingCorreos] = useState(false);
   const [correosOk, setCorreosOk] = useState(false);
+  // --- Estado de cuenta ---
+  const [ecSending, setEcSending] = useState(false);
+  const [ecWa, setEcWa] = useState(false);
+  const [ecMsg, setEcMsg] = useState("");
 
   // --- Restablecer contraseña ---
   const [resetting, setResetting] = useState(false);
@@ -158,6 +162,52 @@ export default function AdminSociosPage() {
     setSelected(s => s ? { ...s, correosCobranza: correosInput.trim() } : null);
     setSavingCorreos(false);
     setCorreosOk(true);
+  };
+
+  // --- Estado de cuenta ---
+  // Ver / guardar como PDF: abre el documento con membrete en una pestaña nueva.
+  const verEstadoCuenta = () => {
+    if (!selected) return;
+    window.open(`/api/admin/socios/${selected.id}/estado-cuenta`, "_blank");
+  };
+
+  // Enviar el estado de cuenta por correo (al socio + CC a sus correos de cobranza).
+  const enviarEstadoCuentaCorreo = async () => {
+    if (!selected) return;
+    setEcSending(true);
+    setEcMsg("");
+    try {
+      const res = await fetch(`/api/admin/socios/${selected.id}/estado-cuenta`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok) {
+        setEcMsg(`✓ Enviado a ${data.enviadoA}${data.cc?.length ? ` (+${data.cc.length} en copia)` : ""}`);
+      } else {
+        setEcMsg(`⚠️ ${data.error || "No se pudo enviar"}`);
+      }
+    } catch {
+      setEcMsg("⚠️ Error de conexión");
+    }
+    setEcSending(false);
+  };
+
+  // Enviar por WhatsApp: abre el chat con el resumen del estado de cuenta ya escrito.
+  const enviarEstadoCuentaWhatsApp = async () => {
+    if (!selected) return;
+    setEcWa(true);
+    setEcMsg("");
+    try {
+      const res = await fetch(`/api/admin/socios/${selected.id}/estado-cuenta?format=whatsapp`);
+      const data = await res.json();
+      if (!res.ok) { setEcMsg(`⚠️ ${data.error || "No se pudo generar"}`); setEcWa(false); return; }
+      // Normaliza el teléfono a formato internacional de Perú (51 + 9 dígitos).
+      let tel = String(data.telefono || "").replace(/\D/g, "");
+      if (tel.length === 9 && tel.startsWith("9")) tel = "51" + tel;
+      const url = `https://wa.me/${tel}?text=${encodeURIComponent(data.texto)}`;
+      window.open(url, "_blank");
+    } catch {
+      setEcMsg("⚠️ Error de conexión");
+    }
+    setEcWa(false);
   };
 
   // Genera una nueva contraseña temporal para el socio (se muestra una sola vez).
@@ -304,7 +354,7 @@ Por seguridad, le recomendamos *cambiar su contraseña* al ingresar (en la secci
                     </td>
                     <td className="px-5 py-4 text-right">
                       <button
-                        onClick={() => { setSelected(socio); setNuevaLinea(String(socio.lineaCredito)); setEditingCredito(false); setCorreosInput(socio.correosCobranza || ""); setCorreosOk(false); }}
+                        onClick={() => { setSelected(socio); setNuevaLinea(String(socio.lineaCredito)); setEditingCredito(false); setCorreosInput(socio.correosCobranza || ""); setCorreosOk(false); setEcMsg(""); }}
                         className="text-xs font-medium text-blue-900 hover:text-blue-700"
                       >
                         Ver detalle
@@ -388,6 +438,37 @@ Por seguridad, le recomendamos *cambiar su contraseña* al ingresar (en la secci
                   <p className="text-[11px] text-slate-400 mt-2">
                     Cuando envíes un recordatorio de pago, además del correo del socio ({selected.emailCorporativo}) se enviará copia a estas direcciones. Sepáralas con comas.
                   </p>
+                </div>
+
+                {/* Estado de cuenta */}
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Estado de cuenta</p>
+                  <p className="text-[11px] text-slate-400 mb-3">
+                    Detalle de todas las facturas pendientes (N° O.C., factura, vencimiento, días vencidos y monto) con el total adeudado. Compártelo para presionar el pago.
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <button
+                      onClick={verEstadoCuenta}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-[#0f1f3d] bg-white border border-slate-200 hover:bg-slate-100 transition-colors"
+                    >
+                      📄 Ver / Guardar PDF
+                    </button>
+                    <button
+                      onClick={enviarEstadoCuentaWhatsApp}
+                      disabled={ecWa}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-green-600 hover:bg-green-700 transition-colors disabled:opacity-50"
+                    >
+                      {ecWa ? "Generando..." : "💬 Enviar por WhatsApp"}
+                    </button>
+                    <button
+                      onClick={enviarEstadoCuentaCorreo}
+                      disabled={ecSending}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors disabled:opacity-50"
+                    >
+                      {ecSending ? "Enviando..." : "✉️ Enviar por correo"}
+                    </button>
+                  </div>
+                  {ecMsg && <p className="text-xs mt-2 font-semibold text-slate-600">{ecMsg}</p>}
                 </div>
 
                 {/* Credit / Contado */}
