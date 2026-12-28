@@ -158,6 +158,84 @@ export async function sendRecordatorioPago(
   return result;
 }
 
+/* ─────────────────────── ESTADO DE CUENTA ─────────────────────── */
+
+interface EstadoCuentaEmailData {
+  razonSocial: string;
+  ruc: string;
+  generadoEl: string;
+  filasHtml: string;       // filas <tr> ya armadas
+  totalAdeudado: number;
+  totalVencido: number;
+  totalPorVencer: number;
+}
+
+// Envía el estado de cuenta completo DESDE cobranzas@pekinglobalparts.com.
+export async function sendEstadoCuenta(
+  to: string,
+  data: EstadoCuentaEmailData,
+  cc: string[] = []
+) {
+  const money = (n: number) => `S/ ${Number(n).toFixed(2)}`;
+  const titulo = "Estado de cuenta";
+
+  const body = `
+    <h2 style="color:#0f1f3d;font-size:20px;margin:0 0 4px;">Estado de cuenta</h2>
+    <p style="color:#94a3b8;font-size:12px;margin:0 0 16px;">Generado: ${data.generadoEl}</p>
+    <p style="color:#475569;font-size:14px;margin:0 0 20px;">Estimados señores de <strong>${data.razonSocial}</strong> (RUC ${data.ruc}), les compartimos el detalle de sus facturas pendientes de pago a la fecha:</p>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">
+      <tr>
+        <td style="padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;width:34%;"><div style="color:#64748b;font-size:12px;">Total adeudado</div><div style="color:#0f1f3d;font-size:20px;font-weight:900;">${money(data.totalAdeudado)}</div></td>
+        <td style="width:3%;"></td>
+        <td style="padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;width:31%;"><div style="color:#b91c1c;font-size:12px;">Vencido</div><div style="color:#b91c1c;font-size:20px;font-weight:900;">${money(data.totalVencido)}</div></td>
+        <td style="width:3%;"></td>
+        <td style="padding:12px 14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;width:29%;"><div style="color:#15803d;font-size:12px;">Por vencer</div><div style="color:#15803d;font-size:20px;font-weight:900;">${money(data.totalPorVencer)}</div></td>
+      </tr>
+    </table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin:0 0 20px;">
+      <thead><tr style="background:#0f1f3d;">
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:left;text-transform:uppercase;">N° O.C.</th>
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:left;text-transform:uppercase;">Factura</th>
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:left;text-transform:uppercase;">F. compra</th>
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:left;text-transform:uppercase;">Vence</th>
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:center;text-transform:uppercase;">Estado</th>
+        <th style="padding:9px 10px;color:#cbd5e1;font-size:11px;text-align:right;text-transform:uppercase;">Monto</th>
+      </tr></thead>
+      <tbody>${data.filasHtml}</tbody>
+    </table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#0f1f3d;border-radius:10px;margin:0 0 16px;">
+      <tr><td style="padding:16px 18px;color:#e2e8f0;font-size:13px;line-height:1.7;">
+        <strong style="color:white;">Datos para el pago — BCP Cuenta Corriente Soles</strong><br>
+        N° 191-6917997-055 &nbsp;·&nbsp; CCI: 002-191006917-99705-558<br>
+        A nombre de <strong style="color:white;">Pekín Global Parts S.A.C.</strong>
+      </td></tr>
+    </table>
+
+    <p style="color:#475569;font-size:14px;margin:0 0 6px;">Agradeceremos regularizar los montos pendientes y responder a este correo con el comprobante.</p>
+    <p style="color:#94a3b8;font-size:12px;margin:12px 0 0;">Si ya efectuó algún pago, por favor háganoslo saber para actualizar su estado de cuenta. ¡Gracias por su preferencia!</p>
+  `;
+
+  const bcc = process.env.EMAIL_COBRANZA_BCC || "administracion@pekinglobalparts.com";
+  const resend = getResend();
+  const { data: result, error } = await resend.emails.send({
+    from: FROM_COBRANZAS,
+    to: [to],
+    cc: cc.length ? cc : undefined,
+    bcc: bcc ? [bcc] : undefined,
+    replyTo: "cobranzas@pekinglobalparts.com",
+    subject: `Estado de cuenta — ${data.razonSocial} · Pekín Global Parts`,
+    html: layout(titulo, body, "cobranzas@pekinglobalparts.com"),
+  });
+  if (error) {
+    console.error("[email estado-cuenta]", error);
+    throw new Error(error.message);
+  }
+  return result;
+}
+
 function badge(text: string, color: string, bg: string) {
   return `<span style="display:inline-block;background:${bg};color:${color};font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:0.5px;">${text}</span>`;
 }
